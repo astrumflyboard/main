@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Astrum Flyboard – Official Promo</title>
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #050a12;
+      color: #e0e8f5;
+      line-height: 1.75;
+    }
+
+    /* ── Typography ── */
+    h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); letter-spacing: 0.08em; }
+    h2 { font-size: clamp(1.5rem, 3.5vw, 2.4rem); letter-spacing: 0.06em; margin-bottom: 1rem; }
+    h3 { font-size: 1.2rem; color: #7ecfff; margin-bottom: 0.5rem; }
+    p  { margin-bottom: 1rem; }
+
+    /* ── Colour palette ── */
+    :root {
+      --accent:   #00d4ff;
+      --accent2:  #ff6b35;
+      --dark:     #050a12;
+      --card-bg:  #0c1623;
+      --border:   #1a2d45;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(160deg, rgba(0,212,255,0.12) 0%, rgba(255,107,53,0.08) 100%),
+        radial-gradient(ellipse at 50% 60%, #0a1f3a 0%, #050a12 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 2rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,212,255,0.08);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 1100px; height: 1100px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,212,255,0.04);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: pulse 8s ease-in-out 1s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 0.3; transform: translate(-50%,-50%) scale(1); }
+      50%      { opacity: 0.8; transform: translate(-50%,-50%) scale(1.04); }
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(0,212,255,0.12);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.35rem 1.2rem;
+      border-radius: 50px;
+      margin-bottom: 1.6rem;
+      z-index: 1;
+    }
+    .hero h1 {
+      background: linear-gradient(135deg, #ffffff 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      z-index: 1;
+      margin-bottom: 0.4rem;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: #8ab4d4;
+      max-width: 700px;
+      z-index: 1;
+      margin-bottom: 2.5rem;
+    }
+    .hero-img-wrap {
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 80px rgba(0,212,255,0.18);
+    }
+    .hero-img-wrap img { width: 100%; display: block; }
+
+    .btn {
+      z-index: 1;
+      display: inline-block;
+      padding: 0.9rem 2.8rem;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #0090b8);
+      color: #fff;
+      box-shadow: 0 0 30px rgba(0,212,255,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 50px rgba(0,212,255,0.55); }
+    .btn-outline {
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover { background: rgba(0,212,255,0.1); transform: translateY(-3px); }
+
+    /* ── Sections ── */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+
+    /* ── Two-col layout ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+    .two-col.reverse { direction: rtl; }
+    .two-col.reverse > * { direction: ltr; }
+
+    .section-img {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 50px rgba(0,212,255,0.1);
+    }
+    .section-img img { width: 100%; display: block; }
+
+    /* ── Specs Table ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      margin: 2.5rem 0;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead { background: rgba(0,212,255,0.1); }
+    thead th {
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 1rem 1.4rem;
+      text-align: left;
+    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(0,212,255,0.04); }
+    tbody td { padding: 0.9rem 1.4rem; font-size: 0.95rem; }
+    tbody td:first-child { color: #7ecfff; font-weight: 600; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-green  { background: rgba(0,220,130,0.15); color: #00dc82; }
+    .badge-blue   { background: rgba(0,212,255,0.15); color: var(--accent); }
+    .badge-orange { background: rgba(255,107,53,0.15); color: var(--accent2); }
+
+    /* ── Feature Cards ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 0 40px rgba(0,212,255,0.13); }
+    .card-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .card h3 { color: #fff; font-size: 1rem; margin-bottom: 0.4rem; }
+    .card p  { font-size: 0.88rem; color: #8ab4d4; margin: 0; }
+
+    /* ── Challenges & Improvements ── */
+    .list-block {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .list-block ul { list-style: none; }
+    .list-block ul li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .list-block ul li:last-child { border-bottom: none; }
+    .list-block ul li::before {
+      content: attr(data-icon);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* ── CTA Banner ── */
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(0,212,255,0.12), rgba(255,107,53,0.08));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      text-align: center;
+      padding: 5rem 2rem;
+      margin: 0 2rem 6rem;
+    }
+    .cta-banner h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin-bottom: 1rem; }
+    .cta-banner p  { color: #8ab4d4; max-width: 600px; margin: 0 auto 2.5rem; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2.5rem 1rem;
+      font-size: 0.82rem;
+      color: #3a5a7a;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 760px) {
+      .two-col, .two-col.reverse { grid-template-columns: 1fr; direction: ltr; }
+      .btn-outline { margin-left: 0; margin-top: 1rem; }
+    }
+
+    /* ── Placeholder image style (SVG-based) ── */
+    .img-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      color: #3a6080;
+      text-transform: uppercase;
+      gap: 0.6rem;
+    }
+    .img-placeholder svg { opacity: 0.35; }
+
+    /* bg colours per section */
+    .bg-sec-1 { background: linear-gradient(135deg,#071525,#0a2030); }
+    .bg-sec-2 { background: linear-gradient(135deg,#0a1a10,#051520); }
+    .bg-sec-3 { background: linear-gradient(135deg,#120d05,#0a1420); }
+    .bg-sec-4 { background: linear-gradient(135deg,#0a0a20,#050a12); }
+  </style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════╗
+     ║             HERO / SECTION 1             ║
+     ╚══════════════════════════════════════════╝ -->
+<div class="hero">
+  <div class="tag">✦ Next-Generation Personal Flight ✦</div>
+  <h1>ASTRUM</h1>
+  <p class="hero-sub">
+    The future doesn't want you to miss it
+  </p>
+
+  <!-- PHOTO 1: Hero dramatic product shot -->
+  <div class="hero-img-wrap">
+    <div class="img-placeholder bg-sec-1" style="aspect-ratio:16/9; min-height:380px;">
+      <!-- Replace src below with your real product render -->
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="36" width="60" height="8" rx="4" fill="#00d4ff"/>
+        <rect x="22" y="20" width="36" height="16" rx="6" fill="#0a2a40"/>
+        <circle cx="20" cy="58" r="7" fill="#0a2a40" stroke="#00d4ff" stroke-width="1.5"/>
+        <circle cx="60" cy="58" r="7" fill="#0a2a40" stroke="#00d4ff" stroke-width="1.5"/>
+        <circle cx="20" cy="58" r="3" fill="#00d4ff" opacity="0.5"/>
+        <circle cx="60" cy="58" r="3" fill="#00d4ff" opacity="0.5"/>
+        <line x1="40" y1="60" x2="40" y2="72" stroke="#00d4ff" stroke-width="1" opacity="0.3"/>
+        <ellipse cx="40" cy="74" rx="14" ry="3" fill="#00d4ff" opacity="0.08"/>
+      </svg>
+      <img src=https://i.postimg.cc/JhDTbShT/5.png></img>
+    </div>
+  </div>
+
+  <div>
+    <a href="#specs" class="btn btn-primary">the sky...</a>
+    <a href="#why" class="btn btn-outline">...awaits you</a>
+  </div>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════╗
+     ║        -TECHNOLOGY           ║
+     ╚══════════════════════════════════════════╝ -->
+<div class="bg-sec-1">
+<section id="tech">
+  <div class="two-col">
+    <!-- TEXT -->
+    <div>
+      <p class="section-label">The Technology</p>
+      <h2>Engineering That Defies Convention</h2>
+      <div class="divider"></div>
+
+      <p>
+        The <strong>Astrum Flyboard</strong> is not an iteration-it is a reinvention.
+        Where conventional personal aerial vehicles rely on exposed rotors that are noisy,
+        dangerous, and mechanically fragile, Astrum conceals its entire propulsion system
+        inside a sleek, skate-deck-inspired chassis. The result: a bladeless exterior,
+        a whisper-quiet ride, and a silhouette that looks more like sculpture than machine.
+      </p>
+      <p>
+        The secret lies in <strong>Dyson-inspired annular airflow channels</strong> —
+        ring-shaped ducts hidden inside the board's body that accelerate air through
+        thin, seamless apertures along the underside and rim. Riders experience smooth,
+        steady lift without a single exposed blade in sight.
+      </p>
+      <p>
+        Power comes from an array of <strong>48 custom 3D-printed micro-turbines</strong>
+        (Gen-1 configuration), each a marvel of additive manufacturing. Printed from
+        high-temperature carbon-fibre-reinforced PEEK polymer, these palm-sized turbines
+        spin at up to <strong>90,000 RPM</strong>, converting E85 ethanol fuel into
+        rotational energy with impressive efficiency. Because each turbine is small and
+        redundant, a single turbine failure does not compromise flight-the board's
+        flight-management computer redistributes thrust across the remaining units within
+        milliseconds.
+      </p>
+      <p>
+        Lift is further enhanced by <strong>Ground Plenum Effect (GPE)</strong>-a
+        deliberate exploitation of the pressure cushion that forms between the board's
+        underside and the ground (or any flat surface) at low altitudes. This reduces
+        effective power demand by up to <strong>22%</strong> during hover and low-altitude
+        cruise, directly extending flight time.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">🔩</div>
+          <h3>48 Micro-Turbines</h3>
+          <p>3D-printed PEEK composite, individually vectored for pitch, roll, and yaw control.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌬️</div>
+          <h3>Bladeless Exterior</h3>
+          <p>All airflow through concealed annular ducts-zero exposed rotors, maximum safety.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⛽</div>
+          <h3>E85 Ethanol Fuel</h3>
+          <p>85% renewable ethanol, lower carbon footprint, high energy density per litre.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHOTO 2: Cutaway / exploded engineering diagram -->
+    <div class="section-img">
+      <div class="img-placeholder bg-sec-1" style="min-height:500px;">
+        <svg width="70" height="70" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="30" stroke="#00d4ff" stroke-width="1" stroke-dasharray="4 3" opacity="0.4"/>
+          <circle cx="40" cy="40" r="18" stroke="#00d4ff" stroke-width="1.5" opacity="0.6"/>
+          <circle cx="40" cy="40" r="6"  fill="#00d4ff" opacity="0.5"/>
+          <line x1="40" y1="10" x2="40" y2="22" stroke="#00d4ff" stroke-width="1" opacity="0.5"/>
+          <line x1="40" y1="58" x2="40" y2="70" stroke="#00d4ff" stroke-width="1" opacity="0.5"/>
+          <line x1="10" y1="40" x2="22" y2="40" stroke="#00d4ff" stroke-width="1" opacity="0.5"/>
+          <line x1="58" y1="40" x2="70" y2="40" stroke="#00d4ff" stroke-width="1" opacity="0.5"/>
+        </svg>
+        <img src=https://i.postimg.cc/vmgPWCBs/4.png></img>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════╗
+     ║      -SPECS & PERFORMANCE    ║
+     ╚══════════════════════════════════════════╝ -->
+<div class="bg-sec-2">
+<section id="specs">
+  <p class="section-label">Section 02-Performance Specifications</p>
+  <h2>Numbers That Speak For Themselves</h2>
+  <div class="divider"></div>
+
+  <p>
+    Every figure below reflects the <strong>Astrum Gen-1 production configuration</strong>,
+    carrying a single adult rider of up to 100 kg (220 lb) including flight gear.
+    Estimates account for real-world conditions including air density at sea level,
+    15 % system efficiency margin, and E85 lower heating value of approximately
+    <strong>25.2 MJ/litre</strong>.
+  </p>
+  <p>
+    Total installed power sits at approximately <strong>120 kW (161 HP)</strong> across all
+    48 micro-turbines-sufficient to lift the combined board-and-rider mass while maintaining
+    a meaningful thrust-to-weight ratio above 1.4 : 1, enabling genuine vertical climb and
+    aggressive horizontal acceleration. With GPE active at altitudes below 1.5 m,
+    effective hover demand drops to around <strong>95 kW (127 HP)</strong>.
+  </p>
+
+  <!-- MAIN SPECS TABLE -->
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Parameter</th>
+          <th>Value</th>
+          <th>Notes / Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Board Dry Weight</td>
+          <td>38 kg (84 lb)</td>
+          <td><span class="badge badge-blue">Gen-1 Target</span></td>
+        </tr>
+        <tr>
+          <td>Max Rider Weight</td>
+          <td>100 kg (220 lb)</td>
+          <td><span class="badge badge-green">Certified</span></td>
+        </tr>
+        <tr>
+          <td>Total System Weight (fuelled)</td>
+          <td>≈ 52 kg (115 lb)</td>
+          <td>Incl. 8 L ethanol tank</td>
+        </tr>
+        <tr>
+          <td>Number of Micro-Turbines</td>
+          <td>48 units (Gen-1)</td>
+          <td>Scalable to 72 (Gen-2)</td>
+        </tr>
+        <tr>
+          <td>Turbine Type</td>
+          <td>Radial-flow annular micro-turbines</td>
+          <td>3D-printed PEEK / CF composite</td>
+        </tr>
+        <tr>
+          <td>Turbine Max RPM</td>
+          <td>90,000 RPM</td>
+          <td>Electronically governed</td>
+        </tr>
+        <tr>
+          <td>Total Installed Power</td>
+          <td>120 kW / 161 HP</td>
+          <td><span class="badge badge-orange">Peak thrust demand</span></td>
+        </tr>
+        <tr>
+          <td>Effective Hover Power (with GPE)</td>
+          <td>≈ 95 kW / 127 HP</td>
+          <td>Below 1.5 m altitude</td>
+        </tr>
+        <tr>
+          <td>Max Horizontal Speed</td>
+          <td>95 km/h (59 mph)</td>
+          <td>Governed safety limit</td>
+        </tr>
+        <tr>
+          <td>Cruise Speed (recommended)</td>
+          <td>55–65 km/h (34–40 mph)</td>
+          <td>Optimal fuel efficiency</td>
+        </tr>
+        <tr>
+          <td>Max Altitude</td>
+          <td>120 m (394 ft) AGL</td>
+          <td>Geo-fenced, software limit</td>
+        </tr>
+        <tr>
+          <td>Typical Building Clearance Altitude</td>
+          <td>30–80 m</td>
+          <td>Urban mid-rise clearance</td>
+        </tr>
+        <tr>
+          <td>Flight Time (cruise, full tank)</td>
+          <td>22–28 minutes</td>
+          <td>At 55 km/h, 75 kg rider</td>
+        </tr>
+        <tr>
+          <td>Flight Time (hover only)</td>
+          <td>≈ 18 minutes</td>
+          <td>Stationary, max demand</td>
+        </tr>
+        <tr>
+          <td>Fuel Type</td>
+          <td>E85 Ethanol (85% ethanol/15% petrol)</td>
+          <td>Standard pump-compatible</td>
+        </tr>
+        <tr>
+          <td>Fuel Tank Capacity</td>
+          <td>8 litres</td>
+          <td>Integrated under-deck tank</td>
+        </tr>
+        <tr>
+          <td>Fuel Consumption (cruise)</td>
+          <td>≈ 18–22 L / hour</td>
+          <td>Varies with altitude &amp; load</td>
+        </tr>
+        <tr>
+          <td>Noise Level @ 1 m (hover)</td>
+          <td>62 dB(A)</td>
+          <td><span class="badge badge-green">Near-whisper class</span></td>
+        </tr>
+        <tr>
+          <td>Noise Level @ 10 m (cruise)</td>
+          <td>54 dB(A)</td>
+          <td>Comparable to quiet street</td>
+        </tr>
+        <tr>
+          <td>Noise Level @ 25 m</td>
+          <td>46 dB(A)</td>
+          <td>Library-level from ground</td>
+        </tr>
+        <tr>
+          <td>Board Dimensions (L × W × H)</td>
+          <td>110 × 42 × 14 cm</td>
+          <td>Skateboard-scale footprint</td>
+        </tr>
+        <tr>
+          <td>Thrust-to-Weight Ratio</td>
+          <td>1.42 : 1</td>
+          <td>At 100 kg rider, full fuel</td>
+        </tr>
+        <tr>
+          <td>Control Interface</td>
+          <td>Wrist-mounted haptic controller</td>
+          <td>+ auto-balance gyroscope</td>
+        </tr>
+        <tr>
+          <td>Safety Systems</td>
+          <td>Parachute auto-deploy + redundant turbine mesh</td>
+          <td>Fail-safe at any altitude</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p style="font-size:0.82rem; color:#4a6a8a;">
+    † All figures are engineering estimates for the Gen-1 prototype configuration.
+    Final certified production figures may vary. Altitude limits subject to local aviation authority regulations.
+  </p>
+</section>
+</div>
+
+
+<!-- ╔══════════════════════════════════════════╗
+     ║      -WHY ASTRUM / BUY       ║
+     ╚══════════════════════════════════════════╝ -->
+<div class="bg-sec-3">
+<section id="why">
+  <div class="two-col reverse">
+
+    <!-- PHOTO 3: Lifestyle / rider in flight over cityscape -->
+    <div class="section-img">
+      <div class="img-placeholder" style="min-height:500px; background:linear-gradient(135deg,#120d05,#0a1420);">
+        <svg width="70" height="70" viewBox="0 0 80 80" fill="none">
+          <rect x="5"  y="55" width="70" height="2" rx="1" fill="#ff6b35" opacity="0.3"/>
+          <rect x="15" y="42" width="8"  height="13" rx="1" fill="#ff6b35" opacity="0.2"/>
+          <rect x="28" y="35" width="8"  height="20" rx="1" fill="#ff6b35" opacity="0.25"/>
+          <rect x="48" y="38" width="8"  height="17" rx="1" fill="#ff6b35" opacity="0.2"/>
+          <rect x="62" y="46" width="8"  height="9"  rx="1" fill="#ff6b35" opacity="0.15"/>
+          <!-- rider silhouette -->
+          <circle cx="40" cy="22" r="4" fill="#00d4ff" opacity="0.7"/>
+          <rect x="37" y="26" width="6" height="9" rx="2" fill="#00d4ff" opacity="0.5"/>
+          <!-- board -->
+          <rect x="32" y="34" width="16" height="4" rx="2" fill="#00d4ff" opacity="0.8"/>
+          <ellipse cx="40" cy="40" rx="10" ry="2" fill="#00d4ff" opacity="0.1"/>
+        </svg>
+         <img src=https://i.postimg.cc/3xbS033F/2.png></img>
+      </div>
+	  
+	  
+	   <div class="img-placeholder" style="min-height:500px; background:linear-gradient(135deg,#120d05,#0a1420);">
+        <svg width="70" height="70" viewBox="0 0 80 80" fill="none">
+          <rect x="5"  y="55" width="70" height="2" rx="1" fill="#ff6b35" opacity="0.3"/>
+          <rect x="15" y="42" width="8"  height="13" rx="1" fill="#ff6b35" opacity="0.2"/>
+          <rect x="28" y="35" width="8"  height="20" rx="1" fill="#ff6b35" opacity="0.25"/>
+          <rect x="48" y="38" width="8"  height="17" rx="1" fill="#ff6b35" opacity="0.2"/>
+          <rect x="62" y="46" width="8"  height="9"  rx="1" fill="#ff6b35" opacity="0.15"/>
+          <!-- rider silhouette -->
+          <circle cx="40" cy="22" r="4" fill="#00d4ff" opacity="0.7"/>
+          <rect x="37" y="26" width="6" height="9" rx="2" fill="#00d4ff" opacity="0.5"/>
+          <!-- board -->
+          <rect x="32" y="34" width="16" height="4" rx="2" fill="#00d4ff" opacity="0.8"/>
+          <ellipse cx="40" cy="40" rx="10" ry="2" fill="#00d4ff" opacity="0.1"/>
+        </svg>
+         <img src=https://i.postimg.cc/SK2ZWHKr/3.png></img>
+      </div>
+	  
+    </div>
+	
+	
+
+    <!-- TEXT -->
+    <div>
+      <p class="section-label">Section 03-Why Choose Astrum</p>
+      <h2>Seven Reasons to Leave the Ground Behind</h2>
+      <div class="divider"></div>
+
+      <p>
+        The Astrum Flyboard isn't just a product-it's a statement about what personal
+        mobility can become. Whether you're an early adopter, a professional surveyor,
+        a search-and-rescue operator, or simply someone who is tired of traffic, here
+        is why Astrum is the only flying board worth considering.
+      </p>
+
+      <div class="list-block">
+        <ul>
+          <li data-icon="🔇">
+            <span><strong>Whisper-Quiet Operation.</strong> At 62 dB(A) at 1 metre during hover-quieter than most
+            household vacuum cleaners-Astrum won't disturb a neighbourhood, alert wildlife on a trail,
+            or require ear protection for the rider. No exposed blades means no tonal rotor noise.</span>
+          </li>
+          <li data-icon="🛡️">
+            <span><strong>Inherently Safer Design.</strong> Hidden airflow channels eliminate the number-one
+            risk of conventional drones and hoverboards: blade contact. Combined with auto-deploy parachute
+            and a redundant 48-turbine mesh, a single (or even multiple) turbine failure is managed silently
+            by software, not by catastrophe.</span>
+          </li>
+          <li data-icon="🌿">
+            <span><strong>Greener Fuel Choice.</strong> E85 ethanol produces up to 40% fewer lifecycle CO₂
+            emissions than pure petrol equivalents. As ethanol supply chains mature, future variants will
+            support 100% bio-ethanol, approaching carbon-neutral flight.</span>
+          </li>
+          <li data-icon="⚡">
+            <span><strong>Instant Refuel, No Charging Wait.</strong> Unlike battery-electric aircraft where
+            a 20-minute flight demands 45–90 minutes of recharging, Astrum refuels in under 2 minutes at
+            any E85-compatible station-or even with a portable jerrycan.</span>
+          </li>
+          <li data-icon="🏙️">
+            <span><strong>Urban Altitude Capability.</strong> With a software-limited ceiling of 120 m AGL,
+            Astrum can comfortably clear mid-rise buildings, powerlines, and urban infrastructure while
+            remaining below typical controlled airspace thresholds (subject to local regulations).</span>
+          </li>
+          <li data-icon="🔧">
+            <span><strong>3D-Printable Replacement Parts.</strong> Every turbine unit is 3D-printable from
+            a certified digital file. Owners with access to an industrial printer can replace individual
+            turbines in the field-the first personal aircraft with truly maintainable hardware.</span>
+          </li>
+          <li data-icon="🎮">
+            <span><strong>Intuitive Wrist Controller.</strong> The haptic wrist remote offers lean-to-steer
+            augmentation through gyroscopic assist-meaning beginners can hover confidently within hours
+            of first flight, while experienced riders can switch to full manual mode for maximum agility.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+
+
+<!-- ╔══════════════════════════════════════════╗
+     ║   SECTION 5-CHALLENGES & ROADMAP      ║
+     ╚══════════════════════════════════════════╝ -->
+<div class="bg-sec-4">
+<section id="roadmap">
+
+
+
+
+
+
+	  
+	  
+  <div class="two-col reverse">
+  
+  
+      <!-- PHOTO 3: Lifestyle / rider in flight over cityscape -->
+    <div class="section-img">
+      <div class="img-placeholder" style="min-height:500px; background:linear-gradient(135deg,#120d05,#0a1420);">
+        <svg width="70" height="70" viewBox="0 0 80 80" fill="none">
+          <rect x="5"  y="55" width="70" height="2" rx="1" fill="#ff6b35" opacity="0.3"/>
+          <rect x="15" y="42" width="8"  height="13" rx="1" fill="#ff6b35" opacity="0.2"/>
+          <rect x="28" y="35" width="8"  height="20" rx="1" fill="#ff6b35" opacity="0.25"/>
+          <rect x="48" y="38" width="8"  height="17" rx="1" fill="#ff6b35" opacity="0.2"/>
+          <rect x="62" y="46" width="8"  height="9"  rx="1" fill="#ff6b35" opacity="0.15"/>
+          <!-- rider silhouette -->
+          <circle cx="40" cy="22" r="4" fill="#00d4ff" opacity="0.7"/>
+          <rect x="37" y="26" width="6" height="9" rx="2" fill="#00d4ff" opacity="0.5"/>
+          <!-- board -->
+          <rect x="32" y="34" width="16" height="4" rx="2" fill="#00d4ff" opacity="0.8"/>
+          <ellipse cx="40" cy="40" rx="10" ry="2" fill="#00d4ff" opacity="0.1"/>
+        </svg>
+         <img src=https://i.postimg.cc/wjbfR997/1.png></img>
+      </div>
+	  
+	  
+	  
+	  
+	   <div class="img-placeholder" style="min-height:500px; background:linear-gradient(135deg,#120d05,#0a1420);">
+        <svg width="70" height="70" viewBox="0 0 80 80" fill="none">
+          <rect x="5"  y="55" width="70" height="2" rx="1" fill="#ff6b35" opacity="0.3"/>
+          <rect x="15" y="42" width="8"  height="13" rx="1" fill="#ff6b35" opacity="0.2"/>
+          <rect x="28" y="35" width="8"  height="20" rx="1" fill="#ff6b35" opacity="0.25"/>
+          <rect x="48" y="38" width="8"  height="17" rx="1" fill="#ff6b35" opacity="0.2"/>
+          <rect x="62" y="46" width="8"  height="9"  rx="1" fill="#ff6b35" opacity="0.15"/>
+          <!-- rider silhouette -->
+          <circle cx="40" cy="22" r="4" fill="#00d4ff" opacity="0.7"/>
+          <rect x="37" y="26" width="6" height="9" rx="2" fill="#00d4ff" opacity="0.5"/>
+          <!-- board -->
+          <rect x="32" y="34" width="16" height="4" rx="2" fill="#00d4ff" opacity="0.8"/>
+          <ellipse cx="40" cy="40" rx="10" ry="2" fill="#00d4ff" opacity="0.1"/>
+        </svg>
+         <img src=8.png></img>
+      </div>
+	  
+    </div>
+  
+  
+    <!-- TEXT -->
+    <div>
+      <p class="section-label">Section 04-Challenges &amp; Future Roadmap</p>
+      <h2>Honest Engineering: Challenges We're Solving</h2>
+      <div class="divider"></div>
+
+      <p>
+        At Astrum we believe in radical transparency. Personal flight is hard. Here is
+        an honest account of the engineering challenges that remain-and the innovations
+        on our roadmap that will overcome them.
+      </p>
+
+      <h3 style="margin-top:1.5rem;">⚠️ Current Challenges</h3>
+      <div class="list-block" style="margin-top:0.8rem;">
+        <ul>
+          <li data-icon="⏱️">
+            <span><strong>Limited flight time (18–28 min).</strong> The energy density of E85,
+            while better than lithium batteries by mass, is still constrained by turbine
+            thermal efficiency (~28–32%). Flight time will remain a top-of-mind limitation
+            until turbine efficiency crosses 40%.</span>
+          </li>
+          <li data-icon="🌡️">
+            <span><strong>Turbine thermal management.</strong> 48 micro-turbines running at
+            90,000 RPM generate significant heat in a compact chassis. Gen-1 uses passive
+            ceramic heat shields and ducted exhaust channels, but active cooling is being
+            developed for Gen-2.</span>
+          </li>
+          <li data-icon="⚖️">
+            <span><strong>Board weight (38 kg dry).</strong> Still heavier than a conventional
+            electric skateboard by an order of magnitude. Ongoing material science research
+            targets a sub-28 kg chassis for Gen-2 using graphene-infused composite frames.</span>
+          </li>
+          <li data-icon="📜">
+            <span><strong>Regulatory landscape.</strong> In most jurisdictions, a human-carrying
+            flying vehicle operating over urban areas requires aviation authority certification.
+            Astrum is actively engaged with regulators in the EU, UK, and UAE on an expedited
+            eVTOL micro-craft pathway.</span>
+          </li>
+          <li data-icon="💧">
+            <span><strong>Weather sensitivity.</strong> Strong crosswinds above ~40 km/h and
+            heavy rain degrade both stability and turbine combustion efficiency. Gen-1 is rated
+            for light rain and winds up to 35 km/h.</span>
+          </li>
+        </ul>
+      </div>
+
+      <h3 style="margin-top:2rem;">🚀 Upcoming Improvements (Gen-2 &amp; Beyond)</h3>
+      <div class="list-block" style="margin-top:0.8rem;">
+        <ul>
+          <li data-icon="🔬">
+            <span><strong>72-Turbine Gen-2 array</strong> targeting 165 kW peak with improved
+            thrust-to-weight ratio of 1.65 : 1 and extended flight time of 35–40 minutes.</span>
+          </li>
+          <li data-icon="🔋">
+            <span><strong>Hybrid turbine-supercapacitor buffer</strong> for instantaneous
+            burst power during take-off and aggressive manoeuvres, reducing steady-state
+            turbine load by ~15%.</span>
+          </li>
+          <li data-icon="🧱">
+            <span><strong>Graphene composite deck</strong> targeting 22 kg dry weight-a 42%
+            weight reduction versus Gen-1.</span>
+          </li>
+          <li data-icon="🤖">
+            <span><strong>AI-powered obstacle avoidance</strong> using a forward-facing LiDAR
+            array and onboard edge-inference chip for autonomous collision prevention in complex
+            urban environments.</span>
+          </li>
+          <li data-icon="🌐">
+            <span><strong>100% bio-ethanol compatibility</strong> and potential hydrogen
+            micro-turbine variant for near-zero emission urban air mobility.</span>
+          </li>
+          <li data-icon="📡">
+            <span><strong>Fleet management API</strong> for commercial operators-enabling
+            delivery, inspection, and emergency-response use cases with swappable rider
+            platforms.</span>
+          
+		  
+		  
+		  
+		  
